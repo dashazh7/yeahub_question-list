@@ -1,0 +1,33 @@
+:root {
+    --bg-primary: #F4F4F4;
+    --bg-sidebar: #FFFFFF;
+    --bg-secondary: #18003E;
+    --text-primary-dark: #191919;
+    --text-primary-light: #FFFFFF;
+    --text-secondary-light: #474747;
+    --text-secondary-dark: #8C8C8C;
+    --text-placeholder: #A3A3A3;
+    --border-primary: #BABABA;
+    --border-secondary: #E8E8E8;
+    --accent-button: #6A0BFF;
+    --accent-text: #5509CC;
+    --accent-secondary: #5533FF;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary-dark);
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+}
+
+.container {
+    max-width: 1216px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.main {
+    display: flex;
+    gap: 20px;
+}

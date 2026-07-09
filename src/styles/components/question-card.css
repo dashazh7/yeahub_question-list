@@ -1,0 +1,79 @@
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.question-card {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    background-color: var(--bg-sidebar);
+    border-radius: 8px;
+    padding: 16px 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card__title {
+    font-size: 20px;
+    line-height: 1.2;
+    position: relative;
+    padding-left: 16px;
+}
+
+.card__title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-secondary); 
+    border-radius: 50%;
+}
+
+.card__arrow {
+    transition: transform 0.5s ease;
+}
+
+.card__arrow--open {
+    transform: rotate(180deg);
+}
+
+.card-stats {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 24px;
+}
+
+.stats-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #F8F8F8;
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+
+.stats-chip--title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.stats-chip--value {
+    background-color: var(--accent-button);
+    border-radius: 4px;
+    padding: 2px 4px;
+    color: var(--text-primary-light);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.card-description {
+    font-size: 16px;
+    line-height: 1.4;
+}

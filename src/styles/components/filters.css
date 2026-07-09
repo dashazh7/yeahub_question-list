@@ -1,0 +1,17 @@
+.specializations, .skills, .complexity-levels, .rating-levels {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.specializations h2, .skills h2, .complexity-levels h2, .rating-levels h2{
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--text-secondary-light);
+}
+
+.specializations-chips, .skills-chips, .levels-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}

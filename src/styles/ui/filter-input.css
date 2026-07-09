@@ -1,0 +1,29 @@
+.filter-input__wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.filter-input__icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+}
+
+.filter-input {
+    width: 100%;
+    padding: 13.5px 24px 13.5px 40px; 
+    border: 1px solid var(--border-secondary);
+    border-radius: 68px;
+    outline: none;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: 400;
+    color: var(--text-primary-dark);
+}
+
+.filter-input::placeholder {
+    color: var(--text-placeholder);
+}

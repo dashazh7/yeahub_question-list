@@ -1,0 +1,6 @@
+.filter-button {
+    font-size: 14px;
+    color: var(--accent-text);
+    text-decoration: underline;
+    align-self: flex-start;
+}

@@ -1,0 +1,20 @@
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.pagination span {
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--text-secondary-light);
+}
+
+.pagination button.active {
+    background-color: var(--accent-button);
+    color: var(--text-primary-light);
+    border-radius: 2px;
+    padding: 2px 6px;
+}
