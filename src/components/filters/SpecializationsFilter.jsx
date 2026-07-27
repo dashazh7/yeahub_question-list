@@ -7,7 +7,7 @@ import useSingleSelect from "../../hooks/useSingleSelect";
 import useLoadData from "../../hooks/useLoadData";
 
 export default function SpecializationsFilter({ onChange, resetKey }) {
-    const specializations = useLoadData(getSpecializations);
+    const { data: specializations = [], loading, error } = useLoadData(getSpecializations, 1, 27);
     const [isToggled, toggle] = useToggle();
     const [activeId, handleSelect] = useSingleSelect(onChange, resetKey);
 

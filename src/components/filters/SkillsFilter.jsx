@@ -7,7 +7,7 @@ import useMultiSelect from "../../hooks/useMultiSelect";
 import useLoadData from "../../hooks/useLoadData";
 
 export default function SkillsFilter({ onChange, resetKey }) {
-    const skills = useLoadData(getSkills);
+    const { data: skills = [], loading, error } = useLoadData(getSkills, 1, 65);
     const [isToggled, toggle] = useToggle();
     const [selectedIds, handleSelect] = useMultiSelect(onChange, resetKey);
 

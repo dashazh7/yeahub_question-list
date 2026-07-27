@@ -20,27 +20,54 @@ export default function QuestionsPage() {
     const [resetKey, setResetKey] = useState(0);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
 
     const limit = 10;
 
     useEffect(() => {
+        const controller = new AbortController();
+
         const loadQuestions = async () => {
-            const hasFilters = filters.search || filters.specializationId || filters.skills.length > 0 || filters.complexity.length > 0 || filters.rate.length > 0;
+            try {
+                setLoading(true);
+                setError(null);
+                
+                const hasFilters = filters.search || filters.specializationId || filters.skills.length > 0 || filters.complexity.length > 0 || filters.rate.length > 0;
+                const res = hasFilters ? await getFilteredQuestions(filters, page, limit, controller.signal) : await getPublicQuestions(page, limit, controller.signal);
 
-            const res = hasFilters ? await getFilteredQuestions(filters, page, limit) : await getPublicQuestions(page, limit);
+                if (controller.signal.aborted) return;
 
-            setQuestions(res.data || []);
+                setQuestions(res.data || []);
 
-            if (res.totalPages !== undefined) {
-                setTotalPages(res.totalPages);
-            } else if (res.total !== undefined) {
-                setTotalPages(Math.ceil(res.total / limit));
-            } else {
-                setTotalPages(1);
+                if (res.totalPages !== undefined) {
+                    setTotalPages(res.totalPages);
+                } else if (res.total !== undefined) {
+                    setTotalPages(Math.ceil(res.total / limit));
+                } else {
+                    setTotalPages(1);
+                }
+            } catch (err) {
+                if (err.name === 'AbortError') return;
+
+                console.error('Ошибка загрузки вопросов:', err);
+
+                setError("Не удалось загрузить вопросы. Попробуйте обновить страницу.");
+                
+                setQuestions([]);
+            } finally {
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
             }
         };
 
         loadQuestions();
+
+        return () => {
+            controller.abort();
+        };
+
     }, [filters, page]);
 
     const handleResetFilters = () => {
@@ -55,7 +82,24 @@ export default function QuestionsPage() {
 
             <div className="container">
                 <main className="main">
-                    <QuestionsList questions={questions} onResetFilters={handleResetFilters} page={page} totalPages={totalPages} onPageChange={setPage} />
+                    {loading && (
+                        <div className="questions questions--loading">
+                            <div className="loader"></div>
+                            <p className="loading">Загрузка вопросов...</p>
+                        </div>
+                    )}
+
+                    {error && (
+                        <div className="questions">
+                            <p className="error">
+                                {error}
+                            </p>
+                        </div>
+                    )}
+
+                    {!loading && !error && (
+                        <QuestionsList questions={questions} onResetFilters={handleResetFilters} page={page} totalPages={totalPages} onPageChange={setPage} />
+                    )}
 
                     <FiltersSidebar resetKey={resetKey} searchValue={filters.search}
                         onSearchChange={(value) => {

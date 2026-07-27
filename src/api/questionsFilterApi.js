@@ -1,6 +1,6 @@
 import { apiRequest } from "./apiRequest";
 
-export function getFilteredQuestions(filters, page = 1, limit = 10) {
+export function getFilteredQuestions(filters, page = 1, limit = 10, signal) {
     const params = new URLSearchParams();
 
     params.append("page", page);
@@ -11,9 +11,10 @@ export function getFilteredQuestions(filters, page = 1, limit = 10) {
     }
 
     if (filters.complexity.length) {
+        const complexity = filters.complexity.flat();
         params.append(
             "complexity",
-            filters.complexity.join(",")
+            complexity.join(",")
         );
     }
 
@@ -39,6 +40,9 @@ export function getFilteredQuestions(filters, page = 1, limit = 10) {
     }
 
     return apiRequest(
-        `/questions/public-questions?${params.toString()}`
+        `/questions/public-questions?${params.toString()}`,
+        {
+            signal,
+        }
     );
 }
