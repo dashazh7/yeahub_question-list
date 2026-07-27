@@ -3,15 +3,17 @@ import { getSpecializations } from "../../api/specializationsApi";
 import FilterChip from "../ui/FilterChip";
 import FilterButton from "../ui/FilterButton";
 import useToggle from "../../hooks/useToggle";
-import useSingleSelect from "../../hooks/useSingleSelect";
 import useLoadData from "../../hooks/useLoadData";
 
-export default function SpecializationsFilter({ onChange, resetKey }) {
+export default function SpecializationsFilter({ value, onChange }) {
     const { data: specializations = [], loading, error } = useLoadData(getSpecializations, 1, 27);
     const [isToggled, toggle] = useToggle();
-    const [activeId, handleSelect] = useSingleSelect(onChange, resetKey);
 
     const visibleSpecializations = isToggled ? specializations : specializations.slice(0, 5);
+
+    const handleSelect = (id) => {
+        onChange(value === id ? null : id);
+    }
 
     return (
         <div className="specializations">
@@ -19,7 +21,7 @@ export default function SpecializationsFilter({ onChange, resetKey }) {
 
             <div className="specializations-chips">
                 {visibleSpecializations.map(item => (
-                    <FilterChip key={item.id} title={item.title} isActive={activeId === item.id} onClick={() => handleSelect(item.id)} />
+                    <FilterChip key={item.id} title={item.title} isActive={value === item.id} onClick={() => handleSelect(item.id)} />
                 ))}
             </div>
 

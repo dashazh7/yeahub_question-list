@@ -1,5 +1,4 @@
 import FilterChip from "../ui/FilterChip";
-import useMultiSelect from "../../hooks/useMultiSelect";
 
 const ratingsLevels = [
     { id: "1", title: "1" },
@@ -9,8 +8,12 @@ const ratingsLevels = [
     { id: "5", title: "5" },
 ];
 
-export default function RatingsFilter({ onChange, resetKey }) {
-    const [selectedIds, handleSelect] = useMultiSelect(onChange, resetKey);
+export default function RatingsFilter({ value = [],onChange }) {
+    const handleSelect = (id) => {
+        const newValue = value.includes(id) ? value.filter(item => item !== id) : [...value, id];
+        
+        onChange(newValue);
+    }
 
     return (
         <div className="rating-levels">
@@ -18,7 +21,7 @@ export default function RatingsFilter({ onChange, resetKey }) {
 
             <div className="levels-chips">
                 {ratingsLevels.map(level => (
-                    <FilterChip key={level.id} title={level.title} isActive={selectedIds.includes(level.id)} onClick={() => handleSelect(level.id)} />
+                    <FilterChip key={level.id} title={level.title} isActive={value.includes(level.id)} onClick={() => handleSelect(level.id)} />
                 ))}
             </div>
         </div>

@@ -3,15 +3,19 @@ import { getSkills } from "../../api/skillsApi";
 import FilterChip from "../ui/FilterChip";
 import FilterButton from "../ui/FilterButton";
 import useToggle from "../../hooks/useToggle";
-import useMultiSelect from "../../hooks/useMultiSelect";
 import useLoadData from "../../hooks/useLoadData";
 
-export default function SkillsFilter({ onChange, resetKey }) {
+export default function SkillsFilter({ value = [], onChange }) {
     const { data: skills = [], loading, error } = useLoadData(getSkills, 1, 65);
     const [isToggled, toggle] = useToggle();
-    const [selectedIds, handleSelect] = useMultiSelect(onChange, resetKey);
 
     const visibleSkills = isToggled ? skills : skills.slice(0, 5);
+
+    const handleSelect = (id) => {
+        const newValue = value.includes(id) ? value.filter(item => item !== id) : [...value, id];
+
+        onChange(newValue);
+    }
 
     return (
         <div className="skills">
@@ -19,7 +23,7 @@ export default function SkillsFilter({ onChange, resetKey }) {
 
             <div className="skills-chips">
                 {visibleSkills.map(skill => (
-                    <FilterChip key={skill.id} title={skill.title} isActive={selectedIds.includes(skill.id)} onClick={() => handleSelect(skill.id)} />
+                    <FilterChip key={skill.id} title={skill.title} isActive={value.includes(skill.id)} onClick={() => handleSelect(skill.id)} />
                 ))}
             </div>
 

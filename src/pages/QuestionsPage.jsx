@@ -70,10 +70,18 @@ export default function QuestionsPage() {
 
     }, [filters, page]);
 
+    const updateFilter = (key, value) => {
+        setFilters(prev => ({
+            ...prev,
+            [key]: value,
+        }));
+
+        setPage(1);
+    }
+
     const handleResetFilters = () => {
         setFilters(defaultFilters);
         setPage(1);
-        setResetKey((prev) => prev + 1);
     };
 
     return (
@@ -101,43 +109,7 @@ export default function QuestionsPage() {
                         <QuestionsList questions={questions} onResetFilters={handleResetFilters} page={page} totalPages={totalPages} onPageChange={setPage} />
                     )}
 
-                    <FiltersSidebar resetKey={resetKey} searchValue={filters.search}
-                        onSearchChange={(value) => {
-                            setFilters((prev) => ({
-                                ...prev,
-                                search: value,
-                            }));
-                            setPage(1);
-                        }}
-                        onSpecializationChange={(value) => {
-                            setFilters((prev) => ({
-                                ...prev,
-                                specializationId: value,
-                            }));
-                            setPage(1);
-                        }}
-                        onSkillsChange={(value) => {
-                            setFilters((prev) => ({
-                                ...prev,
-                                skills: value,
-                            }));
-                            setPage(1);
-                        }}
-                        onComplexityChange={(value) => {
-                            setFilters((prev) => ({
-                                ...prev,
-                                complexity: value,
-                            }));
-                            setPage(1);
-                        }}
-                        onRateChange={(value) => {
-                            setFilters((prev) => ({
-                                ...prev,
-                                rate: value,
-                            }));
-                            setPage(1);
-                        }}
-                    />
+                    <FiltersSidebar filters={filters} onFilterChange={updateFilter} />
                 </main>
             </div>
 
