@@ -1,22 +1,27 @@
 import FilterChip from "../ui/FilterChip";
 
 const complexityLevels = [
-    { id: [1, 2, 3], title: "1–3" },
-    { id: [4, 5, 6], title: "4–6" },
-    { id: [7, 8], title: "7–8" },
-    { id: [9, 10], title: "9–10" },
+    { id: [1, 2, 3], title: "1-3" },
+    { id: [4, 5, 6], title: "4-6" },
+    { id: [7, 8], title: "7-8" },
+    { id: [9, 10], title: "9-10" },
 ];
 
 export default function ComplexityFilter({ value = [], onChange }) {
     const isSelected = (level) => {
-        return value.some(item => item.join(',') === level.id.join(','));
+        return level.id.every(item => value.includes(item));
     }
 
-
     const handleSelect = (level) => {
-        const newValue = isSelected(level) ? value.filter(item => item.join(',') !== level.id.join(',')) : [...value, level.id];
+        let newValue;
 
-        onChange(newValue);
+        if (isSelected(level)) {
+            newValue = value.filter(item => !level.id.includes(item));
+        } else {
+            newValue = [...value, ...level.id];
+        }
+        
+        onChange([...new Set(newValue)]);
     };
 
     return (

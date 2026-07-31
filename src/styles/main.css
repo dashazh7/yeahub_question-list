@@ -14,3 +14,12 @@
 @import './ui/filter-chip.css';
 @import './ui/filter-button.css';
 @import './ui/pagination.css';
+
+@import './components/question-info.css';
+@import './components/question-navigator.css';
+@import './components/question-answer.css';
+@import './components/question-detailed-answer.css';
+@import './layout/detail-question.css';
+@import './components/question-meta2.css';
+@import './components/author-card.css';
+@import './ui/back-button.css';

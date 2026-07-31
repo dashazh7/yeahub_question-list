@@ -10,11 +10,11 @@ export default function Footer() {
             <div className="container">
                 <img src={logo} />
                 <h3 className="footer__title">Выбери, каким будет IT завтра, вместе с нами</h3>
-                <p className="footer__text">YeaHub — это полностью открытый проект, призванный объединить и улучшить IT-сферу. Наш исходный код доступен для просмотра на GitHub. Дизайн проекта также открыт для ознакомления в Figma.</p>
+                <p className="footer__text">YeaHub — это полностью открытый проект, призванный объединить и улучшить IT-сферу. Наш исходный код доступен для просмотра на GitHub. Дизайн проекта также открыт для ознакомления в Figma.</p>
 
                 <div className="footer__info">
                     <div className='footer__info-docs'>
-                        <p>© 2024 YeaHub</p>
+                        <p>© 2026 YeaHub</p>
                         <p>Документы</p>
                     </div>
                     <div className='footer__info-social'>

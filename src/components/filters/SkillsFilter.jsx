@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { getSkills } from "../../api/skillsApi";
 import FilterChip from "../ui/FilterChip";
 import FilterButton from "../ui/FilterButton";
@@ -6,7 +5,8 @@ import useToggle from "../../hooks/useToggle";
 import useLoadData from "../../hooks/useLoadData";
 
 export default function SkillsFilter({ value = [], onChange }) {
-    const { data: skills = [], loading, error } = useLoadData(getSkills, 1, 65);
+    const { data, loading, error } = useLoadData((signal) => getSkills(1, 65, signal), []);
+    const skills = data || [];
     const [isToggled, toggle] = useToggle();
 
     const visibleSkills = isToggled ? skills : skills.slice(0, 5);

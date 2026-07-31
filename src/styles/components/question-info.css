@@ -1,0 +1,31 @@
+.question-info {
+    background-color: var(--bg-sidebar);
+    display: flex;
+    gap: 10px;
+    border-radius: 24px;
+    padding: 24px;
+    width: 100%;
+}
+
+.question-info__image {
+    width: 160px;
+    height: 160px;
+    border-radius: 16px
+}
+
+.question-info__details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 512px;
+}
+
+.question-info__details h1 {
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.question-info__details p {
+    font-size: 16px;
+    line-height: 1.3;
+}

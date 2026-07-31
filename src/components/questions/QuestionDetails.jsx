@@ -1,4 +1,14 @@
+import { useNavigate } from "react-router-dom";
+import arrowRight from '../../assets/images/icons/arrow-right-purple.svg';
+import ParseAnswer from "../../helpers/ParseAnswer";
+
 export default function QuestionDetails({ question }) {
+    const navigate = useNavigate();
+    
+    const handleOpenQuestion = () => {
+        navigate(`/questions/${question.id}`);
+    }
+
     return (
         <div className="card__details">
             <div className="card-stats">
@@ -11,7 +21,13 @@ export default function QuestionDetails({ question }) {
                     <p className="stats-chip--value">{question.complexity}</p>
                 </div>
             </div>
-            <p className="card-description">{question.description}</p>
+            <div className='card-answer'>
+                <ParseAnswer answer={question.shortAnswer} />
+            </div>
+            <button className="card-navigate" onClick={handleOpenQuestion}>
+                <span>Подробнее</span>
+                <img src={arrowRight} alt="" />
+            </button>
         </div>
     )
 }

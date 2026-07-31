@@ -23,7 +23,7 @@ export default function FiltersSidebar({ filters, onFilterChange }) {
         <div className="filter-sidebar">
             <FilterInput value={localSearch} onChange={setLocalSearch} />
 
-            <SpecializationsFilter value={filters.spezializationId} onChange={(value) => onFilterChange('spezializationId', value)} />
+            <SpecializationsFilter value={filters.specializationId} onChange={(value) => onFilterChange('specializationId', value)} />
             
             <SkillsFilter value={filters.skills} onChange={(value) => onFilterChange('skills', value)} />
 

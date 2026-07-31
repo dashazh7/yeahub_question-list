@@ -1,4 +1,4 @@
-import QuestionCard from "../question/QuestionCard";
+import QuestionCard from "../questions/QuestionCard";
 import EmptyState from "../ui/EmptyState";
 import Pagination from "../ui/Pagination";
 

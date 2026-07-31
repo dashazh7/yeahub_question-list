@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { getSpecializations } from "../../api/specializationsApi";
 import FilterChip from "../ui/FilterChip";
 import FilterButton from "../ui/FilterButton";
@@ -6,7 +5,8 @@ import useToggle from "../../hooks/useToggle";
 import useLoadData from "../../hooks/useLoadData";
 
 export default function SpecializationsFilter({ value, onChange }) {
-    const { data: specializations = [], loading, error } = useLoadData(getSpecializations, 1, 27);
+    const { data, loading, error } = useLoadData((signal) => getSpecializations(1, 27, signal), []);
+    const specializations = data || [];
     const [isToggled, toggle] = useToggle();
 
     const visibleSpecializations = isToggled ? specializations : specializations.slice(0, 5);

@@ -1,0 +1,18 @@
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.back-button span {
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--accent-button);
+}
+
+.back-button span:hover {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-text);
+}

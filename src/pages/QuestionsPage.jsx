@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import Header from "../components/layout/Header";
 import QuestionsList from "../components/layout/QuestionsList";
 import FiltersSidebar from "../components/layout/FiltersSidebar";
-import Footer from "../components/layout/Footer";
 import { getPublicQuestions } from "../api/questionsApi";
 import { getFilteredQuestions } from "../api/questionsFilterApi";
+import { useSearchParams } from 'react-router-dom';
 
 const defaultFilters = {
     search: "",
@@ -15,17 +14,73 @@ const defaultFilters = {
 };
 
 export default function QuestionsPage() {
+    const [searchParams, setSearchParams] = useSearchParams();
     const [questions, setQuestions] = useState([]);
     const [filters, setFilters] = useState(defaultFilters);
-    const [resetKey, setResetKey] = useState(0);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    const [initialized, setInitialized] = useState(false);
 
     const limit = 10;
 
     useEffect(() => {
+        const newFilters = {
+            search: searchParams.get('search') || '',
+            specializationId: searchParams.get('specializationId') ? Number(searchParams.get('specializationId')) : null,
+            skills: searchParams.get('skills') ? searchParams.get('skills').split(',').map(Number) : [],
+            complexity: searchParams.get('complexity') ? searchParams.get('complexity').split(',').map(Number) : [],
+            rate: searchParams.get('rate') ? searchParams.get('rate').split(',') : [],
+        };
+
+        const pageFromUrl = Number(searchParams.get('page')) || 1;
+
+        setFilters(newFilters);
+        setPage(pageFromUrl);
+
+        setInitialized(true);
+    }, [searchParams]);    
+
+    useEffect(() => {
+        if (!initialized) {
+            return;
+        }
+
+        const params = {};
+
+        if (filters.search) {
+            params.search = filters.search;
+        }
+
+        if (filters.specializationId) {
+            params.specializationId = filters.specializationId;
+        }
+
+        if (filters.skills.length) {
+            params.skills = filters.skills.join(",");
+        }
+
+        if (filters.complexity.length) {
+            params.complexity = filters.complexity.join(",");
+        }
+
+        if (filters.rate.length) {
+            params.rate = filters.rate.join(",");
+        }
+
+        if (page > 1) {
+            params.page = page;
+        }
+
+        setSearchParams(params);
+    }, [filters, page, initialized]);
+
+    useEffect(() => {
+        if (!initialized) {
+            return;
+        }
+
         const controller = new AbortController();
 
         const loadQuestions = async () => {
@@ -68,7 +123,7 @@ export default function QuestionsPage() {
             controller.abort();
         };
 
-    }, [filters, page]);
+    }, [filters, page, initialized]);
 
     const updateFilter = (key, value) => {
         setFilters(prev => ({
@@ -86,8 +141,6 @@ export default function QuestionsPage() {
 
     return (
         <div>
-            <Header />
-
             <div className="container">
                 <main className="main">
                     {loading && (
@@ -112,8 +165,6 @@ export default function QuestionsPage() {
                     <FiltersSidebar filters={filters} onFilterChange={updateFilter} />
                 </main>
             </div>
-
-            <Footer />
         </div>
     );
 }

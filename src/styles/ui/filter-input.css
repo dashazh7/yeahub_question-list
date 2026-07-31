@@ -27,3 +27,7 @@
 .filter-input::placeholder {
     color: var(--text-placeholder);
 }
+
+.filter-input:focus {
+    border: 1px solid var(--accent-button);
+}
