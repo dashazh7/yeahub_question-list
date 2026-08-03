@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import QuestionInfo from '../components/question/QuestionInfo';
 import QuestionNavigator from '../components/question/QuestionNavigator';
 import QuestionAnswer from '../components/question/QuestionAnswer';
@@ -11,7 +12,8 @@ import useLoadData from '../hooks/useLoadData';
  
 export default function DetailQuestion() {
     const { id } = useParams();
-    const {data: question, loading, error} = useLoadData((signal) => getQuestionById(id, signal), [id]);
+    const loadQuestion = useCallback((signal) => getQuestionById(id, signal), [id]);
+    const {data: question, loading, error} = useLoadData(loadQuestion);
 
     return (
         <div>

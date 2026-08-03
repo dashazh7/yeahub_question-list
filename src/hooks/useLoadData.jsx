@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function useLoadData(apiFunction, deps = []) {
+export default function useLoadData(apiFunction) {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -19,7 +19,6 @@ export default function useLoadData(apiFunction, deps = []) {
                 }
 
                 setData(res.data ?? res);
-
             } catch (err) {
                 if (err.name === "AbortError") {
                     return;
@@ -27,12 +26,9 @@ export default function useLoadData(apiFunction, deps = []) {
 
                 console.error("Ошибка загрузки данных:", err);
 
-                setError(
-                    "Не удалось загрузить данные. Попробуйте обновить страницу."
-                );
+                setError("Не удалось загрузить данные. Попробуйте обновить страницу.");
 
                 setData(null);
-
             } finally {
                 if (!controller.signal.aborted) {
                     setLoading(false);
@@ -45,8 +41,7 @@ export default function useLoadData(apiFunction, deps = []) {
         return () => {
             controller.abort();
         };
-
-    }, [...deps]);
+    }, [apiFunction]);
 
     return {
         data,

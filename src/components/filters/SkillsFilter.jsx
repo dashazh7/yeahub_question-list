@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { getSkills } from "../../api/skillsApi";
 import FilterChip from "../ui/FilterChip";
 import FilterButton from "../ui/FilterButton";
@@ -5,7 +6,8 @@ import useToggle from "../../hooks/useToggle";
 import useLoadData from "../../hooks/useLoadData";
 
 export default function SkillsFilter({ value = [], onChange }) {
-    const { data, loading, error } = useLoadData((signal) => getSkills(1, 65, signal), []);
+    const loadSkills = useCallback((signal) => getSkills(1, 65, signal), []);
+    const { data } = useLoadData(loadSkills);
     const skills = data || [];
     const [isToggled, toggle] = useToggle();
 

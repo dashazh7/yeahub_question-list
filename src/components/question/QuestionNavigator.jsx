@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getPublicQuestions } from "../../api/questionsApi";
 import useLoadData from '../../hooks/useLoadData';
@@ -7,7 +8,8 @@ import arrowRight from '../../assets/images/icons/arrow-right-black.svg';
 export default function QuestionNavigator() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const {data: questions = [], loading, error} = useLoadData((signal) => getPublicQuestions(1, 100, signal), []);
+    const loadQuestions = useCallback((signal) => getPublicQuestions(1, 100, signal), []);
+    const { data: questions = [], loading, error } = useLoadData(loadQuestions);
 
     if (loading || error) {
         return null;

@@ -12,24 +12,27 @@ export default function FiltersSidebar({ filters, onFilterChange }) {
     const debouncedSearch = useDebounce(localSearch, 400);
 
     useEffect(() => {
-        onFilterChange('search', debouncedSearch);
-    }, [debouncedSearch]);
-
-    useEffect(() => {
         setLocalSearch(filters.search);
     }, [filters.search]);
+
+    useEffect(() => {
+        if (debouncedSearch === filters.search) {
+            return;
+        }
+        onFilterChange("search", debouncedSearch);
+    }, [debouncedSearch, filters.search, onFilterChange]);
 
     return (
         <div className="filter-sidebar">
             <FilterInput value={localSearch} onChange={setLocalSearch} />
 
-            <SpecializationsFilter value={filters.specializationId} onChange={(value) => onFilterChange('specializationId', value)} />
-            
-            <SkillsFilter value={filters.skills} onChange={(value) => onFilterChange('skills', value)} />
+            <SpecializationsFilter value={filters.specializationId} onChange={(value) => onFilterChange("specializationId", value)} />
 
-            <ComplexityFilter value={filters.complexity} onChange={(value) => onFilterChange('complexity', value)} />
+            <SkillsFilter value={filters.skills} onChange={(value) => onFilterChange("skills", value)} />
 
-            <RatingsFilter value={filters.rate} onChange={(value) => onFilterChange('rate', value)} />
+            <ComplexityFilter value={filters.complexity} onChange={(value) => onFilterChange("complexity", value)} />
+
+            <RatingsFilter value={filters.rate} onChange={(value) => onFilterChange("rate", value)} />
         </div>
     );
 }

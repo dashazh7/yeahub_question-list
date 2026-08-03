@@ -9,8 +9,8 @@ export default function Footer() {
         <footer className="footer">
             <div className="container">
                 <img src={logo} />
-                <h3 className="footer__title">Выбери, каким будет IT завтра, вместе с нами</h3>
-                <p className="footer__text">YeaHub — это полностью открытый проект, призванный объединить и улучшить IT-сферу. Наш исходный код доступен для просмотра на GitHub. Дизайн проекта также открыт для ознакомления в Figma.</p>
+                <h3 className="footer__title">Выбери, каким будет IT завтра, вместе с нами</h3>
+                <p className="footer__text">YeaHub — это полностью открытый проект, призванный объединить и улучшить IT-сферу. Наш исходный код доступен для просмотра на GitHub. Дизайн проекта также открыт для ознакомления в Figma.</p>
 
                 <div className="footer__info">
                     <div className='footer__info-docs'>
@@ -18,7 +18,7 @@ export default function Footer() {
                         <p>Документы</p>
                     </div>
                     <div className='footer__info-social'>
-                        <p>Ищите нас и в других соцсетях @yeahub_it</p>
+                        <p>Ищите нас и в других соцсетях @yeahub_it</p>
                         <img src={contact1} alt="" />
                         <img src={contact2} alt="" />
                         <img src={contact3} alt="" />

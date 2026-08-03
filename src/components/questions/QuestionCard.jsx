@@ -1,7 +1,6 @@
 import arrowDown from '../../assets/images/icons/arrow-down.svg';
 import QuestionDetails from './QuestionDetails';
 import useToggle from '../../hooks/useToggle';
-import { useState } from "react";
 
 export default function QuestionCard({ question }) {
     const [isToggled, toggle] = useToggle();
